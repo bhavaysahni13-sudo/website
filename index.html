@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Shivam Precision Screws | Precision Fastening Solutions</title>
+  <meta name="description" content="Precision screws and industrial fastening solutions engineered for reliable performance.">
+  <style>
+    :root {
+      --navy: #111827;
+      --navy-2: #1f2937;
+      --steel: #64748b;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --paper: #f8fafc;
+      --white: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #dbe3ec;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      background: var(--navy);
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+    .topbar-inner {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 23px;
+      transform: skew(-7deg);
+      box-shadow: 6px 6px 0 #fee2d5;
+    }
+    .brand span { display: block; }
+    .brand-sub { color: var(--steel); font-size: 11px; letter-spacing: 0.18em; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 700; }
+    .nav-links a:hover { color: var(--orange-dark); }
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      transition: 160ms ease;
+    }
+    .btn-primary { background: var(--orange); color: var(--white); }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .btn-outline { border-color: #cbd5e1; color: var(--navy); background: var(--white); }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange-dark); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(17, 24, 39, 0.98) 0%, rgba(17, 24, 39, 0.93) 48%, rgba(17, 24, 39, 0.55) 100%),
+        radial-gradient(circle at 82% 40%, #475569 0 8%, transparent 9%),
+        linear-gradient(135deg, #334155, #111827);
+      color: var(--white);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.09;
+      background-image: linear-gradient(30deg, #fff 12%, transparent 12.5%, transparent 87%, #fff 87.5%, #fff),
+                        linear-gradient(150deg, #fff 12%, transparent 12.5%, transparent 87%, #fff 87.5%, #fff);
+      background-size: 46px 80px;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      min-height: 530px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 64px;
+      padding-block: 72px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #fdba74;
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 3px; background: var(--orange); }
+    h1 {
+      max-width: 670px;
+      margin: 18px 0 20px;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+    .hero p {
+      max-width: 580px;
+      margin: 0 0 30px;
+      color: #cbd5e1;
+      font-size: 18px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-actions .btn-outline { color: var(--white); border-color: #94a3b8; background: transparent; }
+
+    .screw-art {
+      position: relative;
+      height: 360px;
+      display: grid;
+      place-items: center;
+    }
+    .gear {
+      width: 290px;
+      height: 290px;
+      border: 34px solid #94a3b8;
+      border-radius: 50%;
+      position: relative;
+      transform: rotate(-8deg);
+      box-shadow: inset 0 0 0 12px #334155, 0 24px 60px rgba(0,0,0,.35);
+    }
+    .gear::before {
+      content: "";
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 18px solid #64748b;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .gear-tooth {
+      position: absolute;
+      width: 64px;
+      height: 54px;
+      background: #94a3b8;
+      left: 50%;
+      top: -58px;
+      transform: translateX(-50%);
+      clip-path: polygon(20% 0,80% 0,100% 100%,0 100%);
+    }
+    .gear-tooth:nth-child(2) { transform: translateX(-50%) rotate(60deg); transform-origin: 32px 203px; }
+    .gear-tooth:nth-child(3) { transform: translateX(-50%) rotate(120deg); transform-origin: 32px 203px; }
+    .gear-tooth:nth-child(4) { transform: translateX(-50%) rotate(180deg); transform-origin: 32px 203px; }
+    .gear-tooth:nth-child(5) { transform: translateX(-50%) rotate(240deg); transform-origin: 32px 203px; }
+    .gear-tooth:nth-child(6) { transform: translateX(-50%) rotate(300deg); transform-origin: 32px 203px; }
+
+    .trust {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .trust-grid {
+      min-height: 118px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+    .stat { padding: 10px 28px; border-right: 1px solid var(--line); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border-right: 0; }
+    .stat strong { display: block; color: var(--orange-dark); font-size: 29px; line-height: 1; }
+    .stat span { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; font-weight: 700; }
+
+    section { padding-block: 92px; }
+    .section-heading { max-width: 650px; margin-bottom: 44px; }
+    .section-heading .eyebrow { color: var(--orange-dark); }
+    .section-heading h2 {
+      margin: 14px 0 14px;
+      font-size: clamp(34px, 5vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 17px; }
+
+    .products { background: var(--white); }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .product-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--white);
+      transition: 180ms ease;
+    }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 18px 45px rgba(15,23,42,.10); border-color: #cbd5e1; }
+    .product-visual {
+      height: 210px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #eef2f6, #dfe7ef);
+      position: relative;
+      overflow: hidden;
+    }
+    .fastener {
+      width: 165px;
+      height: 28px;
+      background: linear-gradient(180deg, #cbd5e1 0 30%, #64748b 31% 65%, #94a3b8 66%);
+      border-radius: 50%;
+      transform: rotate(-18deg);
+      box-shadow: 0 14px 18px rgba(15,23,42,.18);
+      position: relative;
+    }
+    .fastener::before {
+      content: "";
+      position: absolute;
+      right: -31px;
+      top: -24px;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #334155 0 16%, #cbd5e1 17% 38%, #475569 39% 55%, #94a3b8 56%);
+      border: 3px solid #64748b;
+    }
+    .fastener::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 118px;
+      height: 10px;
+      background: repeating-linear-gradient(90deg, #475569 0 5px, #94a3b8 5px 9px);
+      clip-path: polygon(0 0,100% 35%,100% 100%,0 65%);
+    }
+    .bolt .fastener { width: 125px; }
+    .bolt .fastener::before { width: 82px; height: 82px; right: -43px; top: -27px; }
+    .nut .fastener {
+      width: 92px;
+      height: 92px;
+      border-radius: 18px;
+      clip-path: polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%);
+      background: radial-gradient(circle, #334155 0 18%, #94a3b8 19% 47%, #475569 48%);
+      transform: rotate(12deg);
+    }
+    .nut .fastener::before, .nut .fastener::after { display: none; }
+    .product-body { padding: 24px; }
+    .product-body h3 { margin: 0 0 8px; font-size: 21px; }
+    .product-body p { margin: 0; color: var(--muted); font-size: 14px; }
+    .product-body .text-link { display: inline-block; margin-top: 16px; color: var(--orange-dark); font-weight: 800; font-size: 14px; }
+
+    .about { background: var(--navy); color: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: center; gap: 64px; }
+    .about-panel {
+      min-height: 410px;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, rgba(249,115,22,.12), transparent 55%),
+        repeating-linear-gradient(0deg, transparent 0 39px, rgba(148,163,184,.08) 40px),
+        repeating-linear-gradient(90deg, transparent 0 39px, rgba(148,163,184,.08) 40px),
+        #1e293b;
+      display: grid;
+      place-items: center;
+    }
+    .quality-seal {
+      width: 210px;
+      height: 210px;
+      border: 12px solid var(--orange);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-weight: 900;
+      line-height: 1.15;
+      box-shadow: 0 0 0 12px #1e293b, 0 0 0 14px #94a3b8;
+    }
+    .quality-seal small { display: block; color: #fdba74; font-size: 13px; letter-spacing: .12em; }
+    .quality-seal strong { font-size: 27px; }
+    .about-copy .eyebrow { color: #fdba74; }
+    .about-copy h2 { margin: 14px 0 18px; font-size: clamp(34px, 5vw, 48px); line-height: 1.08; }
+    .about-copy p { color: #cbd5e1; }
+    .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+    .feature { border-left: 3px solid var(--orange); padding: 4px 12px; color: #e2e8f0; font-weight: 750; }
+
+    .contact { background: var(--paper); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 36px;
+    }
+    .contact-card h2 { margin: 8px 0 12px; font-size: 38px; line-height: 1.1; }
+    .contact-card p { color: var(--muted); }
+    form { display: grid; gap: 14px; }
+    label { color: var(--navy-2); font-size: 13px; font-weight: 800; }
+    input, textarea, select {
+      width: 100%;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: var(--white);
+      padding: 13px 14px;
+      font: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(249,115,22,.12); }
+    textarea { min-height: 110px; resize: vertical; }
+
+    footer { background: #0b1120; color: #94a3b8; }
+    .footer-inner {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 13px;
+    }
+    .footer-brand { color: var(--white); font-weight: 850; }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.btn) { display: none; }
+      .hero-inner { grid-template-columns: 1fr; min-height: auto; }
+      .screw-art { display: none; }
+      .trust-grid { grid-template-columns: 1fr 1fr; padding-block: 18px; }
+      .stat:nth-child(2) { border-right: 0; }
+      .product-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-panel { min-height: 340px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .topbar-inner { justify-content: center; }
+      .topbar-inner span:last-child { display: none; }
+      .nav { min-height: 68px; }
+      .brand-sub { display: none; }
+      .nav-links .btn { min-height: 42px; padding-inline: 14px; }
+      .hero-inner { padding-block: 58px; }
+      h1 { font-size: 43px; }
+      section { padding-block: 68px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .stat { padding-inline: 12px; }
+      .stat strong { font-size: 24px; }
+      .feature-list { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Precision fastening solutions</span>
+      <span>Reliable quality • Accurate delivery</span>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Shivam Precision Screws home">
+        <span class="brand-mark">S</span>
+        <span>SHIVAM<span class="brand-sub">PRECISION SCREWS</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary" href="#contact">Request Quote</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">Engineered to perform</span>
+          <h1>Precision screws for critical applications.</h1>
+          <p>Dependable fastening components manufactured for strength, accuracy, and consistent performance across industrial applications.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">Explore Products</a>
+            <a class="btn btn-outline" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+        <div class="screw-art" aria-hidden="true">
+          <div class="gear">
+            <span class="gear-tooth"></span><span class="gear-tooth"></span><span class="gear-tooth"></span>
+            <span class="gear-tooth"></span><span class="gear-tooth"></span><span class="gear-tooth"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div class="container trust-grid">
+        <div class="stat"><strong>Precision</strong><span>Controlled dimensions</span></div>
+        <div class="stat"><strong>Quality</strong><span>Reliable materials</span></div>
+        <div class="stat"><strong>Scale</strong><span>Custom volumes</span></div>
+        <div class="stat"><strong>Support</strong><span>Responsive service</span></div>
+      </div>
+    </div>
+
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Our products</span>
+          <h2>Fastening components built for demanding work.</h2>
+          <p>Our range is designed to meet the needs of machinery, assemblies, and manufacturing environments.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-visual"><div class="fastener"></div></div>
+            <div class="product-body">
+              <h3>Machine Screws</h3>
+              <p>Consistent threads and dimensional accuracy for secure, repeatable assemblies.</p>
+              <a class="text-link" href="#contact">Request specifications →</a>
+            </div>
+          </article>
+          <article class="product-card bolt">
+            <div class="product-visual"><div class="fastener"></div></div>
+            <div class="product-body">
+              <h3>Bolts & Fasteners</h3>
+              <p>Strong fastening solutions available for a broad range of industrial applications.</p>
+              <a class="text-link" href="#contact">Request specifications →</a>
+            </div>
+          </article>
+          <article class="product-card nut">
+            <div class="product-visual"><div class="fastener"></div></div>
+            <div class="product-body">
+              <h3>Nuts & Components</h3>
+              <p>Complementary fastening parts selected for fit, durability, and dependable performance.</p>
+              <a class="text-link" href="#contact">Request specifications →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-panel" aria-hidden="true">
+          <div class="quality-seal">
+            <span><small>COMMITTED TO</small><strong>QUALITY</strong></span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Built on reliability</span>
+          <h2>Fasteners you can count on.</h2>
+          <p>Shivam Precision Screws supplies accurately manufactured fastening products with a focus on dependable quality, clear communication, and responsive service.</p>
+          <div class="feature-list">
+            <div class="feature">Application support</div>
+            <div class="feature">Consistent quality</div>
+            <div class="feature">Custom requirements</div>
+            <div class="feature">Timely supply</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <span class="eyebrow">Start a conversation</span>
+          <h2>Need the right fastening solution?</h2>
+          <p>Share your requirements and our team will help you identify the appropriate product for your application.</p>
+          <p><strong>Email:</strong> info@shivamprecisionscrew.com<br><strong>Phone:</strong> +91 00000 00000</p>
+        </div>
+        <div class="contact-card">
+          <form onsubmit="event.preventDefault(); alert('Thank you! Your inquiry has been noted.');">
+            <label>Name<input name="name" placeholder="Your name" required></label>
+            <label>Phone or Email<input name="contact" placeholder="How should we reach you?" required></label>
+            <label>Requirement<textarea name="message" placeholder="Tell us about size, material, quantity, or application" required></textarea></label>
+            <button class="btn btn-primary" type="submit">Send Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-brand">SHIVAM PRECISION SCREWS</span>
+      <span>© 2026 Shivam Precision Screws. All rights reserved.</span>
+    </div>
+  </footer>
+</body>
+</html>
